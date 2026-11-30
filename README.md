@@ -11,7 +11,7 @@ lesson-2/index.html   Lesson 2 · Insertion Sort Stepper (Task 4, no code)
 ## Lesson 1 · Bubble Sort Code Builder
 - Route A: 9 lines, each checked with plain-English feedback. The code is kept simple on purpose: two `for` loops (`i` and `j`, both `< nums.Length - 1`) and a `temp` swap, with no `swapped` flag and no `- i`. Route B: brief, requirements, toolbox and test plan.
 - Two **compulsory** traces on {5, 2, 4, 1, 3}: A is the list after each pass (2 4 1 3 5 / 4 swaps, 2 1 3 4 5 / 2, 1 2 3 4 5 / 1, 1 2 3 4 5 / 0). B is pass 1, step by step. Lists can be typed with spaces, commas or braces.
-- CodeBash (Year 9 Programming › Extensions): *C# · Bubble Sort: Sort Five Numbers*. The starter reads 5 numbers into `nums`, and students paste their loops under it.
+- CodeBash (Year 9 Programming › Searching and Sorting, task 1900): *C# · Bubble Sort: Sort Five Numbers*. The starter reads 5 numbers into `nums`, and students paste their loops under it.
 - localStorage key `y9-bubble-builder-v1`. Teacher mode `#teacher`.
 
 ## Lesson 2 · Insertion Sort Stepper
