@@ -194,7 +194,7 @@ table.plan input{text-align:left}
     <label>NAME<input id="who" type="text" autocomplete="off" placeholder="First name and surname"></label>
     <label>CLASS<input id="cls" type="text" autocomplete="off" placeholder="9G"></label>
   </div>
-  <div class="teacherbar" id="teacherbar">Teacher mode: both routes are shown. Use ▶ Model to type a line live. Trace answers: A (each pass) → 2 4 1 3 5 / 4 · 2 1 3 4 5 / 2 · 1 2 3 4 5 / 1 · 1 2 3 4 5 / 0 · B (pass 1, j by j) → every pair swaps.</div>
+  <div class="teacherbar" id="teacherbar">Teacher mode: both routes are shown. Use ▶ Model to type a line live. Trace answers: Trace 2 (each pass) → 2 4 1 3 5 / 4 · 2 1 3 4 5 / 2 · 1 2 3 4 5 / 1 · 1 2 3 4 5 / 0 · Trace 1 (one pass, j by j) → every pair swaps.</div>
 </div></header>
 
 <main class="wrap" id="app"></main>
@@ -318,8 +318,10 @@ const COMMON = {
 };
 
 const TASKS = [
- { n:4, id:"t4", title:"Route A · Build it line by line", pills:[["★★",""],["SCAFFOLDED","model"]],
-   howto:"Read each instruction, type exactly that line, then press Enter. The program sorts <code>nums</code> into ascending order with a <b>bubble sort</b>: two <code>for</code> loops and a swap, exactly like our volunteers. Then it prints the sorted list. When every line is right, do <b>both</b> trace tables at the bottom of the page.",
+ { n:"A1", id:"t4", title:"Route A · Step 1: one pass", pills:[["★★",""],["SCAFFOLDED","model"]],
+   howto:"Start small. Build <b>one pass</b>: a single <code>for</code> loop walks along the pairs and swaps any pair in the wrong order, exactly like pass 1 with our volunteers. Type each line, then press Enter. When it's right, do <b>Trace 1</b> at the bottom of the page, then go on to Step 2.",
+   done:"<p><strong>One pass built.</strong> Press ▶ Run: it prints <code>2 4 1 3 5</code>. Only the 5 is in its final place, so one pass is not enough. Do <b>Trace 1</b> at the bottom of the page, then go to <b>Step 2</b> to add more passes.</p>",
+   traceQ:"In Trace 1, the 5 moved every time. Why?",
    rows:[
     {k:"given", d:0, code:"using System;"},
     {k:"blank"},
@@ -330,43 +332,37 @@ const TASKS = [
       hint:"Pattern: <code>int[] name = {value, value, …};</code>",
       checks:[[/^int\s+nums\s*=/, "<code>nums</code> holds many numbers, so its type is <code>int[]</code> (an array), not <code>int</code>."],
               [/=\s*\[/, "C# puts the values of an array in curly brackets <code>{ }</code>, not <code>[ ]</code>."]]},
-    {k:"line", d:2, code:"for (int i = 0; i < nums.Length - 1; i++)", alt:["for (int i = 0; i < nums.Length - 1; i += 1)", "for (int i = 0; i < nums.Length - 1; i = i + 1)", "for (int i = 0; i < nums.Length - 1; ++i)"],
-      task:"The <b>outer</b> loop counts the <b>passes</b>. Start a <code>for</code> loop with counter <code>i</code> from 0, while <code>i &lt; nums.Length - 1</code>, going up by 1. (5 items need 4 passes.)",
-      hint:"Pattern: <code>for (int i = 0; i &lt; nums.Length - 1; i++)</code>",
-      checks:[[/i\s*<\s*nums\.Length\s*;/, "One pass fewer than the number of items: <code>nums.Length - 1</code>. After 4 passes, 5 items are in order."],
-              [/nums\.Length\s*\(/, "<code>Length</code> has no brackets in C#: write <code>nums.Length</code>."],
-              [/i\s*<\s*\d/, "Use <code>nums.Length - 1</code> instead of a number, so it still works if the list changes."],
-              [/^for\s*\(\s*i\s*=/, "Declare the counter inside the loop: <code>int i = 0</code>."]]},
-    {k:"line", d:3, code:"for (int j = 0; j < nums.Length - 1; j++)", alt:["for (int j = 0; j < nums.Length - 1; j += 1)", "for (int j = 0; j < nums.Length - 1; j = j + 1)", "for (int j = 0; j < nums.Length - 1; ++j)"],
-      task:"Inside it, the <b>inner</b> loop walks along the pairs. Start a <code>for</code> loop with a <b>new</b> counter <code>j</code> from 0, while <code>j &lt; nums.Length - 1</code>, going up by 1.",
-      hint:"Same shape as the last line, but the counter is <code>j</code>.",
-      checks:[[/^for\s*\(\s*int\s+i\b/, "The inner loop needs its <b>own</b> counter. Use <code>j</code>: <code>i</code> is already counting the passes."],
-              [/j\s*<\s*nums\.Length\s*;/, "Each step compares <code>nums[j]</code> with <code>nums[j + 1]</code>. If <code>j</code> reached the last index, <code>j + 1</code> would be off the end of the array. Stop at <code>nums.Length - 1</code>."],
+    {k:"line", d:2, code:"for (int j = 0; j < nums.Length - 1; j++)", alt:["for (int j = 0; j < nums.Length - 1; j += 1)", "for (int j = 0; j < nums.Length - 1; j = j + 1)", "for (int j = 0; j < nums.Length - 1; ++j)"],
+      task:"One pass walks along the pairs. Start a <code>for</code> loop with counter <code>j</code> from 0, while <code>j &lt; nums.Length - 1</code>, going up by 1.",
+      hint:"Pattern: <code>for (int j = 0; j &lt; nums.Length - 1; j++)</code>",
+      checks:[[/j\s*<\s*nums\.Length\s*;/, "Each step compares <code>nums[j]</code> with <code>nums[j + 1]</code>. If <code>j</code> reached the last index, <code>j + 1</code> would be off the end of the array. Stop at <code>nums.Length - 1</code>."],
               [/j\s*<=\s*nums\.Length/, "<code>&lt;=</code> goes one step too far. Use <code>j &lt; nums.Length - 1</code>."],
-              [/nums\.Length\s*\(/, "<code>Length</code> has no brackets in C#: write <code>nums.Length</code>."]]},
-    {k:"line", d:4, code:"if (nums[j] > nums[j + 1])", alt:["if (nums[j + 1] < nums[j])"],
+              [/^for\s*\(\s*int\s+i\b/, "Use the counter <code>j</code> here. (<code>i</code> is saved for the passes in Step 2.)"],
+              [/nums\.Length\s*\(/, "<code>Length</code> has no brackets in C#: write <code>nums.Length</code>."],
+              [/j\s*<\s*\d/, "Use <code>nums.Length - 1</code> instead of a number, so it still works if the list changes."],
+              [/^for\s*\(\s*j\s*=/, "Declare the counter inside the loop: <code>int j = 0</code>."]]},
+    {k:"line", d:3, code:"if (nums[j] > nums[j + 1])", alt:["if (nums[j + 1] < nums[j])"],
       task:"<b>If</b> the item at <code>j</code> is <b>bigger than</b> the item next to it (<code>j + 1</code>)…",
       hint:"Compare with <code>&gt;</code>: <code>if (nums[j] &gt; nums[j + 1])</code>",
       checks:[[/nums\s*\[\s*j\s*\]\s*<\s*nums\s*\[\s*j\s*\+\s*1\s*\]/, "That swaps when the left one is <b>smaller</b>, so the list ends up biggest first. Swap when the left one is <b>bigger</b>: <code>&gt;</code>."],
-              [/nums\s*\(\s*j/, "Use square brackets to get an item from an array: <code>nums[j]</code>."],
-              [/nums\s*\[\s*i\s*\]/, "Inside the inner loop, the position is <code>j</code>, not <code>i</code>."]]},
-    {k:"line", d:5, code:"int temp = nums[j];",
+              [/nums\s*\(\s*j/, "Use square brackets to get an item from an array: <code>nums[j]</code>."]]},
+    {k:"line", d:4, code:"int temp = nums[j];",
       task:"…swap them. First, keep a copy of <code>nums[j]</code> in a new <code>int</code> variable called <code>temp</code> (the empty cup).",
       hint:"Pattern: <code>int name = value;</code>",
       checks:[[/^temp\s*=/, "<code>temp</code> is a new variable, so start with its type: <code>int temp = …</code>"],
               [/nums\s*\[\s*j\s*\+\s*1\s*\]/, "Save the <b>left</b> one first: <code>nums[j]</code>."]]},
-    {k:"line", d:5, code:"nums[j] = nums[j + 1];",
+    {k:"line", d:4, code:"nums[j] = nums[j + 1];",
       task:"Now copy the right-hand item (<code>nums[j + 1]</code>) into <code>nums[j]</code>.",
       hint:"The value on the right of <code>=</code> is stored in the place on the left.",
       checks:[[/^nums\s*\[\s*j\s*\+\s*1\s*\]\s*=\s*nums\s*\[\s*j\s*\]/, "Other way round: <code>nums[j]</code> gets the value from <code>nums[j + 1]</code>. (Its old value is safe in <code>temp</code>.)"],
               [/^int\s/, "<code>nums[j]</code> already exists. No type needed."]]},
-    {k:"line", d:5, code:"nums[j + 1] = temp;",
+    {k:"line", d:4, code:"nums[j + 1] = temp;",
       task:"Finally, put the saved value from <code>temp</code> into <code>nums[j + 1]</code>.",
       hint:"<code>temp</code> is still holding the old <code>nums[j]</code>.",
       checks:[[/=\s*nums\s*\[\s*j\s*\]\s*;?$/, "<code>nums[j]</code> has just been overwritten, so both items would end up the same. Use the copy you saved in <code>temp</code>."],
               [/^int\s/, "<code>nums[j + 1]</code> already exists. No type needed."]]},
     {k:"line", d:2, code:"for (int i = 0; i < nums.Length; i++)", alt:["for (int i = 0; i < nums.Length; i += 1)", "for (int i = 0; i < nums.Length; i = i + 1)", "for (int i = 0; i < nums.Length; ++i)"],
-      task:"After both loops have finished: start a new <code>for</code> loop that visits <b>every</b> item, so we can print the list. Counter <code>i</code>, from 0, while <code>i &lt; nums.Length</code>.",
+      task:"After the loop: start a new <code>for</code> loop that visits <b>every</b> item, so we can print the list. Counter <code>i</code>, from 0, while <code>i &lt; nums.Length</code>.",
       hint:"Pattern: <code>for (int i = 0; i &lt; nums.Length; i++)</code> (no <code>- 1</code> this time: print all 5).",
       checks:[[/nums\.Length\s*-\s*1/, "This time we want <b>every</b> item, including the last one, so no <code>- 1</code>."],
               [/<=\s*nums\.Length\s*[;)]/, "<code>&lt;=</code> runs one step too far. Use <code>&lt;</code>."]]},
@@ -375,20 +371,53 @@ const TASKS = [
       hint:"<code>Console.WriteLine( … );</code> with <code>nums[i]</code> inside.",
       checks:[[/"nums\[i\]"/, "No quote marks: you want the <b>value</b> in <code>nums[i]</code>, not the words."], [/^print\s*\(/i, "<code>print</code> is Python. In C# use <code>Console.WriteLine( … );</code>"], [/Console\.Write\s*\(/, "Use <code>Console.WriteLine</code> so each number goes on its own line."]]}
    ],
+   run(){ const a = [5,2,4,1,3]; for (let j = 0; j < a.length - 1; j++) if (a[j] > a[j+1]) { const t = a[j]; a[j] = a[j+1]; a[j+1] = t; } return a.join("\n"); },
+   sample:"(no input needed: just press Run)",
+   traces:[
+    {name:"Trace 1 · one pass, step by step", data:"nums = {5, 2, 4, 1, 3}",
+     note:"One row per pass of the loop (j). Is nums[j] > nums[j + 1]? If so, swap, and write the whole list after the swap. Row 1 is done for you.",
+     cols:["j","nums[j]","nums[j + 1]","nums[j] > nums[j + 1]","nums after this step"],
+     rows:[["0","5","2","True","2 5 4 1 3"],["1","5","4","True","2 4 5 1 3"],["2","5","1","True","2 4 1 5 3"],["3","5","3","True","2 4 1 3 5"]],
+     given:[0],
+     output:"2 4 1 3 5"}
+   ],
+   spare:1
+ },
+ { n:"A2", id:"t4b", title:"Route A · Step 2: more passes", pills:[["★★",""],["SCAFFOLDED","model"]],
+   howto:"One pass only puts the biggest item in place. To sort the whole list, <b>repeat the pass</b>: wrap your Step 1 loop inside an <b>outer</b> loop. 5 items need 4 passes. Your pass from Step 1 is already here (given). Type the new line, then do <b>Trace 2</b>.",
+   done:"<p><strong>Bubble sort built.</strong> Press ▶ Run: it prints <code>1 2 3 4 5</code>. Now open CodeBash task <b>C# · Bubble Sort: Sort Five Numbers</b> (Year 9 Programming › Searching and Sorting). Its starter code already reads 5 numbers into <code>nums</code>: paste your two sorting loops and the print loop under it, press Run Tests, then Submit. Task 4 is finished when <b>both</b> trace tables are right too.</p>",
+   traceQ:"Pass 4 made no swaps. Why does the program still do it?",
+   rows:[
+    {k:"given", d:0, code:"using System;"},
+    {k:"blank"},
+    {k:"given", d:0, code:"class Program"},
+    {k:"given", d:1, code:"static void Main()"},
+    {k:"given", d:2, code:"int[] nums = {5, 2, 4, 1, 3};", label:"from Step 1"},
+    {k:"line", d:2, code:"for (int i = 0; i < nums.Length - 1; i++)", alt:["for (int i = 0; i < nums.Length - 1; i += 1)", "for (int i = 0; i < nums.Length - 1; i = i + 1)", "for (int i = 0; i < nums.Length - 1; ++i)"],
+      task:"The new <b>outer</b> loop counts the <b>passes</b>. Start a <code>for</code> loop with counter <code>i</code> from 0, while <code>i &lt; nums.Length - 1</code>, going up by 1. (5 items need 4 passes.) Your whole pass from Step 1 now sits <b>inside</b> it.",
+      hint:"Pattern: <code>for (int i = 0; i &lt; nums.Length - 1; i++)</code>",
+      checks:[[/i\s*<\s*nums\.Length\s*;/, "One pass fewer than the number of items: <code>nums.Length - 1</code>. After 4 passes, 5 items are in order."],
+              [/^for\s*\(\s*int\s+j\b/, "<code>j</code> is already used by the pass inside. The outer loop needs a different counter: <code>i</code>."],
+              [/nums\.Length\s*\(/, "<code>Length</code> has no brackets in C#: write <code>nums.Length</code>."],
+              [/i\s*<\s*\d/, "Use <code>nums.Length - 1</code> instead of a number, so it still works if the list changes."],
+              [/^for\s*\(\s*i\s*=/, "Declare the counter inside the loop: <code>int i = 0</code>."]]},
+    {k:"given", d:3, code:"for (int j = 0; j < nums.Length - 1; j++)", label:"your pass from Step 1"},
+    {k:"given", d:4, code:"if (nums[j] > nums[j + 1])"},
+    {k:"given", d:5, code:"int temp = nums[j];"},
+    {k:"given", d:5, code:"nums[j] = nums[j + 1];"},
+    {k:"given", d:5, code:"nums[j + 1] = temp;"},
+    {k:"given", d:2, code:"for (int i = 0; i < nums.Length; i++)", label:"print, from Step 1"},
+    {k:"given", d:3, code:"Console.WriteLine(nums[i]);"}
+   ],
    run(){ return [5,2,4,1,3].sort((a, b) => a - b).join("\n"); },
    sample:"(no input needed: just press Run)",
    traces:[
-    {name:"Trace A · after each pass", data:"nums = {5, 2, 4, 1, 3}",
-     note:"One row per pass of the OUTER loop (i). Write the whole list after that pass, then how many swaps it made. Row 1 is done for you.",
+    {name:"Trace 2 · after each pass", data:"nums = {5, 2, 4, 1, 3}",
+     note:"One row per pass of the OUTER loop (i). Write the whole list after that pass, then how many swaps it made. Row 1 is your Step 1 pass.",
      cols:["i (pass)","nums after this pass","swaps in this pass"],
      rows:[["0","2 4 1 3 5","4"],["1","2 1 3 4 5","2"],["2","1 2 3 4 5","1"],["3","1 2 3 4 5","0"]],
      given:[0],
-     output:"1 2 3 4 5"},
-    {name:"Trace B · inside pass 1", data:"nums = {5, 2, 4, 1, 3}   ·   i = 0 (the first pass)",
-     note:"One row per pass of the INNER loop (j). Is nums[j] > nums[j + 1]? If so, swap, and write the list after the swap.",
-     cols:["j","nums[j]","nums[j + 1]","nums[j] > nums[j + 1]","nums after this step"],
-     rows:[["0","5","2","True","2 5 4 1 3"],["1","5","4","True","2 4 5 1 3"],["2","5","1","True","2 4 1 5 3"],["3","5","3","True","2 4 1 3 5"]],
-     output:"2 4 1 3 5"}
+     output:"1 2 3 4 5"}
    ],
    spare:1
  }
@@ -409,7 +438,7 @@ const B_TESTS = [["{5, 2, 4, 1, 3}", "1 2 3 4 5"], ["{9, 8, 7, 6, 5} (backwards)
 app.insertAdjacentHTML("beforeend", `<section class="act" id="route"><header><span class="num">4</span><h2>Task 4 · Code a bubble sort</h2><span class="pill">SHOULD</span><span class="pill must">TRACE = COMPULSORY</span><span class="badge" id="badge-route"></span></header>
   <div class="secbody"><p class="howto">Pick your route. You can switch at any time. Both routes finish with the same two trace tables.</p>
   <div class="routes">
-    <button class="route" type="button" data-route="A"><span class="rk">ROUTE A · ★★ · SCAFFOLDED</span><span class="rt">Build it line by line</span><span class="rd">9 instructions in plain English. Each line is checked as you go, and there's a hint if you get stuck.</span></button>
+    <button class="route" type="button" data-route="A"><span class="rk">ROUTE A · ★★ · SCAFFOLDED</span><span class="rt">Build it line by line</span><span class="rd">Two steps: one pass first, then wrap it in a loop for more passes. Each line is checked as you go, and there's a hint if you get stuck.</span></button>
     <button class="route" type="button" data-route="B"><span class="rk">ROUTE B · ★★★ · NOT SCAFFOLDED</span><span class="rt">Write it yourself</span><span class="rd">A brief, a requirements checklist and a test plan. No line-by-line steps: you write it.</span></button>
   </div></div></section>`);
 TASKS.forEach(T => {
@@ -425,7 +454,7 @@ TASKS.forEach(T => {
       <div class="prog">
         <div class="proghead"><h3>Your whole program</h3><div class="legend"><span><i style="color:var(--gold5)">{ }</i> added for you</span><span><i style="color:var(--muted)">//</i> still to write</span></div></div>
         <div class="code" id="code-${T.id}-view" aria-live="polite"></div>
-        <div class="donebar" id="done-${T.id}"><p><strong>Program built.</strong> Open CodeBash task <b>C# · Bubble Sort: Sort Five Numbers</b> (Year 9 Programming › Searching and Sorting). Its starter code already reads 5 numbers into <code>nums</code>: paste your two sorting loops and the print loop under it, press Run Tests, then Submit. Then complete <b>both</b> trace tables at the bottom of the page: Task 4 is not finished until they are right.</p><button class="btn gold" type="button" data-copy="${T.id}">Copy code</button><div class="unlockcode" id="fin-${T.id}">Trace tables still to do.</div></div>
+        <div class="donebar" id="done-${T.id}">${T.done}<button class="btn gold" type="button" data-copy="${T.id}">Copy code</button><div class="unlockcode" id="fin-${T.id}">Trace tables still to do.</div></div>
         <div class="tryit" id="try-${T.id}"><h3>Try it here first</h3><div class="tryrow"><textarea id="try-in-${T.id}" aria-label="Input for ${esc(T.title)}">${esc(T.sample)}</textarea><button class="btn ghost" type="button" data-run="${T.id}">▶ Run</button><div class="console" id="out-${T.id}" aria-live="polite"></div></div></div>
       </div>
     </div>`;
@@ -475,7 +504,7 @@ app.insertAdjacentHTML("beforeend", `<section class="act brief" id="tB"><header>
     <p class="howto">Write a program that sorts <code>nums</code> into ascending order with a bubble sort, then prints it. It is the same bubble sort we did with the volunteers: compare neighbours, swap if the left one is bigger, and keep doing passes. Use today's lesson as your model, but write every line yourself.</p>
     <div class="twocol">
       <div><h3 class="sub">What the user sees</h3><div class="console sample">1\n2\n3\n4\n5</div></div>
-      <div><h3 class="sub">Before you code</h3><ol class="steps"><li>Plan it in your book: write the steps in plain English first.</li><li>Open your C# editor, or the <a href="${PROGRAMIZ}" target="_blank" rel="noopener">Programiz C# compiler</a>.</li><li>Build it one requirement at a time, running after each one.</li><li>Fill in the test plan.</li><li>Test it: change the numbers in <code>nums</code> to each list in the test plan.</li><li>Done? Open CodeBash task <b>C# · Bubble Sort: Sort Five Numbers</b> (Year 9 Programming › Searching and Sorting). The starter code reads 5 numbers into <code>nums</code>: paste your loops under it, Run Tests, then Submit.</li><li>Do both trace tables at the bottom of the page.</li></ol></div>
+      <div><h3 class="sub">Before you code</h3><ol class="steps"><li>Plan it in your book: write the steps in plain English first.</li><li>Open your C# editor, or the <a href="${PROGRAMIZ}" target="_blank" rel="noopener">Programiz C# compiler</a>.</li><li>Build it one requirement at a time, running after each one. Tip: get <b>one pass</b> working first (one loop and the swap), then wrap it in the outer loop.</li><li>Fill in the test plan.</li><li>Test it: change the numbers in <code>nums</code> to each list in the test plan.</li><li>Done? Open CodeBash task <b>C# · Bubble Sort: Sort Five Numbers</b> (Year 9 Programming › Searching and Sorting). The starter code reads 5 numbers into <code>nums</code>: paste your loops under it, Run Tests, then Submit.</li><li>Do both trace tables at the bottom of the page.</li></ol></div>
     </div>
     <h3 class="sub">Requirements <span class="mini">tick each one off when it works</span></h3>
     <div class="reqs">${B_REQS.map((r, i) => `<label class="req"><input type="checkbox" data-req="${i}"><span><b>R${i + 1}</b> ${r}</span></label>`).join("")}</div>
@@ -516,7 +545,7 @@ function renderTask(T){
   const b = $("#badge-" + T.id), got = T.lines.filter(isRight).length;
   b.textContent = done ? "✓ Program built" : `${got} of ${T.lines.length} lines`;
   b.className = "badge" + (done ? " done" : "");
-  const fin = $("#fin-" + T.id); if (fin) fin.innerHTML = tracesDone(T) ? "✓ Both trace tables right. Task 4 complete. Well done." : "Trace tables still to do (compulsory).";
+  const fin = $("#fin-" + T.id); if (fin) fin.innerHTML = tracesDone(T) ? (T.id === "t4" ? "✓ Trace 1 right. Now go to Step 2." : "✓ Trace 2 right. With Trace 1 done too, Task 4 is complete.") : "Trace table still to do (compulsory).";
   renderRoute();
   $("#done-" + T.id).classList.toggle("on", done);
   $("#try-" + T.id).classList.toggle("on", done);
@@ -528,10 +557,10 @@ function bReqsDone(){ return B_REQS.every((_, i) => (S.breq || {})[i]); }
 function renderRoute(){
   const r = S.route || "";
   $$("[data-route]").forEach(b => b.classList.toggle("on", b.dataset.route === r && b.classList.contains("route")));
-  $("#t4").classList.toggle("off", r !== "A");
+  TASKS.forEach(T => $("#" + T.id).classList.toggle("off", r !== "A"));
   $("#tB").classList.toggle("off", r !== "B");
   $("#traces").classList.toggle("off", !r);
-  const T = TASKS[0], tr = tracesDone(T), built = r === "A" ? taskDone(T) : r === "B" ? bReqsDone() : false;
+  const tr = TASKS.every(tracesDone), built = r === "A" ? TASKS.every(taskDone) : r === "B" ? bReqsDone() : false;
   const ticks = B_REQS.filter((_, i) => (S.breq || {})[i]).length;
   const bB = $("#badge-tB"); bB.textContent = `${ticks} of ${B_REQS.length} requirements`; bB.className = "badge" + (ticks === B_REQS.length ? " done" : "");
   const bt = $("#badge-traces"); bt.textContent = tr ? "✓ Both traces right" : "Not finished"; bt.className = "badge" + (tr ? " done" : "");
@@ -664,7 +693,7 @@ function traceHtml(T){
       + `<div class="tout"><label for="to-${tr.tid}">Output:</label><input type="text" id="to-${tr.tid}" data-tr="${tr.tid}" spellcheck="false" autocomplete="off"></div>`
       + `<div class="bar" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" type="button" data-trcheck="${tr.tid}">Check my trace</button><span class="fb" id="tfb-${tr.tid}" aria-live="polite"></span></div></div></details>`;
     return h;
-  }).join("") + (T.traces ? `<p class="howto" style="margin-top:10px">Pass 4 made no swaps. Why does the program still do it? Talk to your partner.</p>` : "");
+  }).join("") + (T.traceQ ? `<p class="howto" style="margin-top:10px">${T.traceQ} Talk to your partner.</p>` : "");
 }
 const tnorm = v => { v = String(v || "").trim().replace(/^"|"$/g, "").replace(/[{}]/g, "").replace(/\s*,\s*|\s+/g, " ").trim(); if (/^(true|false)$/i.test(v)) v = v.toLowerCase(); if (v === "-" || v === "–") v = ""; return v; };
 function traceCells(tr){
